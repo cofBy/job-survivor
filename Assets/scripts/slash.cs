@@ -40,5 +40,7 @@ public class slash : MonoBehaviour
             yield return null;
         }
         newMat.SetFloat("_deep", -1.0f);
+
+        Destroy(gameObject);
     }
 }

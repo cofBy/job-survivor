@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class player : MonoBehaviour
@@ -17,6 +18,7 @@ public class player : MonoBehaviour
     public GameObject slashPrefab;
     public float timePerSlash;
     float slashTimer;
+    public List<Transform> enemys;
 
     void Update()
     {
@@ -30,7 +32,18 @@ public class player : MonoBehaviour
         if (slashTimer < 0.0)
         {
             slashTimer = timePerSlash;
-            GameObject slashInstance = Instantiate(slashPrefab, transform.position, Quaternion.Euler(90.0f, Mathf.Atan2(-input.y, input.x) * Mathf.Rad2Deg, 0.0f)); 
+            
+            Vector3 closestEnemy = Vector3.one * 9999.0f;
+            foreach (Transform enemy in enemys)
+            {
+                if (Vector3.Distance(enemy.position, transform.position) < Vector3.Distance(closestEnemy, transform.position))
+                {
+                    closestEnemy = enemy.position;
+                }
+            }
+
+            Vector3 dir = (closestEnemy - transform.position).normalized;
+            Instantiate(slashPrefab, transform.position, Quaternion.Euler(90.0f, Mathf.Atan2(-dir.z, dir.x) * Mathf.Rad2Deg, 0.0f)); 
         }
     }
     void FixedUpdate()
